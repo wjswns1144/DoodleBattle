@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>낙서 전쟁</title>
+
+
+</head>
+
+<body>
+
+<div id="mainMenu">
+
+<h1>🎨 낙서 전쟁</h1>
+
+<p>
+어린아이의 낙서들이 살아 움직이는 카드 게임
+</p>
+
+<button onclick="startGame()">
+게임 시작
+</button>
+
+<button onclick="showGuide()">
+게임 설명
+</button>
+
+<button onclick="showMonsterBook()">
+몬스터 도감
+</button>
+
+</div>
+
+<div id="gameScreen" style="display:none;">
+
+<h1>낙서 전쟁 프로토타입</h1>
+
+<div class="info">
+
+    <div class="box">
+        플레이어1 덱<br>
+        <span id="deck1">20</span>
+    </div>
+
+    <div class="box">
+        플레이어1 종이<br>
+        <span id="paper1">10</span>
+    </div>
+
+    <div class="box">
+        현재 턴<br>
+        <span id="turnText">플레이어1</span>
+    </div>
+
+    <div class="box">
+        플레이어2 종이<br>
+        <span id="paper2">10</span>
+    </div>
+
+    <div class="box">
+        플레이어2 덱<br>
+        <span id="deck2">20</span>
+    </div>
+
+</div>
+
+<div>
+
+<div id="summonButtons"></div>
+
+<button onclick="endTurn()">
+턴 종료
+</button>
+
+</div>
+
+<div class="gameArea">
+
+    <div id="board" class="board"></div>
+
+    <div id="log" class="log"></div>
+
+</div>
+
+<div id="hand" class="log">
+손패
+</div>
+
+
+
+</div>
+
+</body>
+
+<script src="monsters.js"></script>
+<script src="spells.js"></script>
+<script src="game.js"></script>
+
+</html>

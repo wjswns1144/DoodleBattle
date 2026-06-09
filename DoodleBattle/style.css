@@ -1,0 +1,122 @@
+body{
+    font-family:Arial,sans-serif;
+    background:#e8f5ff;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.info{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    min-width:150px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(5,90px);
+    gap:5px;
+    justify-content:center;
+    margin:20px auto;
+}
+
+.cell{
+    overflow:hidden;
+    width:80px;
+    height:80px;
+    border:2px solid #333;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.cell img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+}
+
+.player1{
+    background:#cfefff;
+}
+
+.player2{
+    background:#ffd5d5;
+}
+
+.selected{
+    outline:4px solid gold;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+}
+
+.log{
+    background:white;
+    max-width:500px;
+    margin:20px auto;
+    padding:10px;
+    min-height:100px;
+    text-align:left;
+}
+
+#hand{
+    min-height:60px;
+}
+
+
+#mainMenu button{
+    font-size:20px;
+    padding:15px 30px;
+}
+
+.gameArea{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:20px;
+    margin-top:20px;
+}
+
+#log{
+    width:300px;
+    height:740px;
+    overflow-y:auto;
+}
+
+#log div{
+    padding:4px;
+    border-bottom:1px solid #ddd;
+}
+
+#mainMenu{
+    margin-top:100px;
+}
+
+#mainMenu h1{
+    font-size:60px;
+}
+
+.attackable{
+    outline:3px solid red;
+}
+
+.moveable{
+    background:#9aff48;
+}
