@@ -1,0 +1,450 @@
+/* ===== 낙서 전쟁 - Doodle Theme ===== */
+
+body {
+    font-family: 'Caveat', 'Nanum Pen Script', cursive;
+    font-size: 18px;
+    background-color: #fffdf5;
+    background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 29px, #e8e0d0 30px
+    );
+    text-align: center;
+    padding: 6px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    color: #333;
+    margin-bottom: 4px;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+/* ===== 버튼 (크레용 느낌) ===== */
+button {
+    border: none;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 2px 2px 0px #333;
+    outline: 2px solid #333;
+    outline-offset: -2px;
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin: 2px;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #333;
+}
+
+button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* ===== HUD 박스 ===== */
+.info {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: nowrap;
+}
+
+.box {
+    background: #fff;
+    border: 2px solid #333;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px #333;
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    padding: 5px 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+/* ===== 보드 ===== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cell));
+    gap: 2px;
+    justify-content: center;
+    margin: 4px auto;
+}
+
+/* ===== 보드 칸 ===== */
+.cell {
+    overflow: hidden;
+    position: relative;
+    width: var(--cell);
+    height: var(--cell);
+    border: 1.5px solid #bbb;
+    background: #fffdf5;
+    background-image: repeating-linear-gradient(
+        0deg, transparent, transparent 19px, rgba(0,0,0,0.04) 20px
+    ),
+    repeating-linear-gradient(
+        90deg, transparent, transparent 19px, rgba(0,0,0,0.04) 20px
+    );
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.15s;
+}
+
+.cell img {
+    width: calc(var(--cell) - 12px);
+    height: calc(var(--cell) - 12px);
+    object-fit: contain;
+}
+
+/* ===== 플레이어 칸 색상 ===== */
+.player1 {
+    background: #d4eeff;
+}
+
+.player2 {
+    background: #ffd4d4;
+}
+
+.creature {
+    background: #ffe0e0;
+    border: 3px solid #cc0000;
+}
+
+.selected {
+    outline: 4px solid gold;
+}
+
+.attackable {
+    outline: 3px solid red;
+}
+
+.moveable {
+    background: #9aff48;
+}
+
+/* ===== 로그 & 손패 ===== */
+.log {
+    background: #fffdf5;
+    border: 3px solid #333;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #333;
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 10px;
+    min-height: 100px;
+    text-align: left;
+}
+
+#hand {
+    background: #fffdf5;
+    border: 2px solid #333;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px #333;
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+    min-height: 0;
+    padding: 4px 8px;
+    max-width: 98vw;
+    margin: 2px auto;
+}
+
+/* ===== 로그 패널 ===== */
+#log {
+    display: none;
+    position: fixed;
+    top: 140px;
+    right: 20px;
+    width: 280px;
+    height: calc(100vh - 220px);
+    overflow-y: auto;
+    z-index: 100;
+    background: #fffdf5;
+    border: 3px solid #333;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #333;
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    padding: 10px;
+    text-align: left;
+}
+
+#log div {
+    padding: 4px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ===== 게임 레이아웃 ===== */
+.gameArea {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* ===== 타이머 ===== */
+#timerDisplay {
+    position: fixed;
+    top: 6px;
+    right: 6px;
+    width: 110px;
+    background: #fff;
+    border: 2px solid #333;
+    box-shadow: 3px 3px 0px #333;
+    border-radius: 8px;
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    padding: 6px;
+    text-align: center;
+    z-index: 100;
+}
+
+/* ===== 메인 메뉴 ===== */
+#mainMenu {
+    margin-top: 100px;
+}
+
+#mainMenu h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 72px;
+    color: #222;
+    text-shadow: 4px 4px 0px #f5c842;
+    letter-spacing: 2px;
+}
+
+#mainMenu button {
+    border: 3px solid #333;
+    box-shadow: 5px 5px 0px #333;
+    outline: none;
+}
+
+#mainMenu button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px #333;
+}
+
+#mainMenu button:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}
+
+/* ===== 종족 뱃지 ===== */
+.tribeBadge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #e0e0e0;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+/* ===== 몬스터 카드 ===== */
+.monsterCard {
+    width: 220px;
+    border: 3px solid #333;
+    box-shadow: 5px 5px 0px #333;
+    border-radius: 16px;
+    padding: 10px;
+    background: #fffdf5;
+}
+
+.pvp-player2-board{
+    transform: rotate(180deg);
+}
+
+.pvp-player2-board .cell img{
+    transform: rotate(180deg);
+}
+
+.pvp-player2-board .stat-badges{
+    transform: rotate(180deg);
+}
+
+/* ===== 카드게임 스타일 스탯 뱃지 ===== */
+.stat-badges {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.badge-atk {
+    background: #e53935;
+    color: #fff;
+    font-family: 'Caveat', cursive;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #fff;
+    box-shadow: 1px 1px 0 #333;
+}
+
+.badge-hp {
+    background: #43a047;
+    color: #fff;
+    font-family: 'Caveat', cursive;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #fff;
+    box-shadow: 1px 1px 0 #333;
+}
+
+.statBox{
+    position:absolute;
+    bottom:2px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* ===== 반응형 — 뷰포트 기반 셀 크기 자동 조정 ===== */
+:root {
+    --cell: min(11vw, 11vh, 80px);
+}
+
+@media (max-width: 600px) {
+    :root { --cell: min(12vw, 9vh, 60px); }
+    .info { font-size: 11px; gap: 3px; }
+    .box  { padding: 3px 5px; font-size: 11px; }
+    button { font-size: 12px; padding: 4px 7px; }
+    #hand  { font-size: 12px; }
+    h1     { font-size: 16px; }
+}
+
+@media (max-width: 400px) {
+    :root { --cell: min(13vw, 8vh, 48px); }
+}
+
+/* ── 숨김 초기 화면 ── */
+#lobbyScreen,
+#settingsScreen,
+#gameScreen,
+#pvpLobby,
+#monsterBook,
+#deckBuilderScreen { display: none; }
+
+/* ── 메뉴 카드 패널 ── */
+.menu-card {
+    display: inline-block;
+    background: white;
+    border: 4px solid #333;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0px #333;
+    padding: 40px 60px;
+    margin-top: 60px;
+    min-width: 280px;
+}
+.menu-card--wide { min-width: 320px; }
+.menu-card--left { text-align: left; }
+
+/* ── 구분선 ── */
+.divider       { border: none; border-top: 3px dashed #ccc; margin: 10px 40px; }
+.divider-light { border: none; border-top: 2px dashed #eee; margin: 16px 0; }
+
+/* ── 메뉴 버튼 ── */
+.menu-btn          { display: block; width: 100%; margin: 8px 0; }
+.menu-btn--lg      { font-size: 22px; }
+.menu-btn--primary { background: #f5c842; }
+
+/* ── 설정 화면 ── */
+.settings-field  { margin-bottom: 20px; }
+.settings-label  { font-size: 20px; display: block; margin-bottom: 8px; }
+.settings-range  { width: 100%; }
+.settings-note   { font-size: 14px; color: #aaa; }
+.settings-select {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    padding: 6px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* ── 튜토리얼 배너 ── */
+#tutorialBanner {
+    display: none;
+    background: #fff9e0;
+    border: 3px solid #f5c842;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px #333;
+    padding: 12px 16px;
+    margin: 10px auto;
+    max-width: 800px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── PvP 로비 ── */
+#pvpRoomCode {
+    display: none;
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    background: #fff9e0;
+    border: 3px dashed #f5c842;
+    border-radius: 12px;
+    padding: 12px 24px;
+}
+#pvpWaiting {
+    display: none;
+    margin-top: 10px;
+    color: #888;
+    font-size: 16px;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pvp-code-input {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    padding: 8px 14px;
+    border: 3px solid #333;
+    border-radius: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    width: 160px;
+    text-align: center;
+}

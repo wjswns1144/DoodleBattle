@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "serve": "serve ."
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

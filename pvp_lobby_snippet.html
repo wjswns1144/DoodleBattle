@@ -1,0 +1,91 @@
+<!-- ★ index.html의 <div id="mainMenu"> 안 버튼들 아래에 추가 -->
+<!-- 그리고 <div id="monsterBook"> 위에 아래 로비 div 추가 -->
+
+<!-- 메인 메뉴 버튼 추가 (기존 버튼들 아래에) -->
+<button onclick="showPvpLobby()">
+⚔️ PvP 대전
+</button>
+
+
+<!-- ───────────────────────────────────────────────── -->
+<!-- 아래는 </div> id="monsterBook" 바로 위에 추가    -->
+<!-- ───────────────────────────────────────────────── -->
+
+<div id="pvpLobby">
+  <div class="menu-card menu-card--wide">
+    <h1>⚔️ PvP 대전</h1>
+    <hr class="divider">
+
+    <!-- 방 만들기 -->
+    <div id="pvpCreateSection">
+      <button onclick="pvpCreate()">🏠 방 만들기</button>
+      <div id="pvpRoomCode"></div>
+      <div id="pvpWaiting">
+        ⏳ 상대방 입장 대기 중...
+      </div>
+    </div>
+
+    <hr class="divider-light">
+
+    <!-- 방 입장 -->
+    <div id="pvpJoinSection">
+      <label for="pvpCodeInput" class="sr-only">방 코드</label>
+      <input
+        id="pvpCodeInput"
+        type="text"
+        maxlength="6"
+        placeholder="방 코드 입력"
+        class="pvp-code-input"
+      >
+      <button onclick="pvpJoin()">🚪 입장</button>
+    </div>
+
+    <br>
+    <button onclick="closePvpLobby()">🏠 메인 화면</button>
+  </div>
+</div>
+
+
+<!-- ───────────────────────────────────────────────── -->
+<!-- index.html 맨 아래 </body> 위에 script 태그 추가 -->
+<!-- ───────────────────────────────────────────────── -->
+
+<script type="module">
+  import PvP from "./pvp.js";
+  window.PvP = PvP;   // 전역으로 노출
+
+  // ── 로비 열기/닫기 ──────────────────────────────
+  window.showPvpLobby = function() {
+    document.getElementById("mainMenu").style.display  = "none";
+    document.getElementById("pvpLobby").style.display  = "block";
+  };
+
+  window.closePvpLobby = function() {
+    document.getElementById("pvpLobby").style.display  = "none";
+    document.getElementById("mainMenu").style.display  = "block";
+  };
+
+  // ── 방 만들기 ────────────────────────────────────
+  window.pvpCreate = async function() {
+    const code = await PvP.createRoom();
+    document.getElementById("pvpRoomCode").textContent  = `방 코드: ${code}`;
+    document.getElementById("pvpRoomCode").style.display = "block";
+    document.getElementById("pvpWaiting").style.display  = "block";
+  };
+
+  // ── 방 입장 ──────────────────────────────────────
+  window.pvpJoin = async function() {
+    const code = document.getElementById("pvpCodeInput").value;
+
+    if (!code || code.length < 6) {
+      alert("6자리 방 코드를 입력해주세요.");
+      return;
+    }
+
+    const ok = await PvP.joinRoom(code);
+
+    if (ok) {
+      document.getElementById("pvpLobby").style.display = "none";
+    }
+};
+</script>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>낙서 전쟁</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ── 메인 화면 ── -->
+<div id="mainMenu">
+  <div class="menu-card">
+    <h1>🎨 낙서 전쟁</h1>
+    <hr class="divider">
+    <p>어린아이의 낙서들이 살아 움직이는 카드 게임</p>
+    <button onclick="showLobby()" class="menu-btn menu-btn--lg menu-btn--primary">🎮 게임 시작</button>
+    <button onclick="showSettings()" class="menu-btn menu-btn--lg">⚙️ 설정</button>
+  </div>
+</div>
+
+<!-- ── 로비 화면 ── -->
+<div id="lobbyScreen">
+  <div class="menu-card">
+    <h1>🎮 로비</h1>
+    <hr class="divider">
+    <button onclick="startGame()" class="menu-btn">✏️ 싱글 플레이</button>
+    <button onclick="startTutorial()" class="menu-btn">📖 튜토리얼</button>
+    <button onclick="showPvpLobby()" class="menu-btn">⚔️ PvP 대전</button>
+    <button onclick="showMonsterBook()" class="menu-btn">🎨 몬스터 도감</button>
+    <button onclick="showDeckBuilder()" class="menu-btn">🃏 덱 구성</button>
+    <button onclick="showGuide()" class="menu-btn">📖 게임 설명</button>
+    <hr class="divider-light">
+    <button onclick="closeLobby()" class="menu-btn">🏠 메인 화면</button>
+  </div>
+</div>
+
+<!-- ── 설정 화면 ── -->
+<div id="settingsScreen">
+  <div class="menu-card menu-card--left">
+    <h1>⚙️ 설정</h1>
+    <hr class="divider">
+    <div class="settings-field">
+      <label for="volumeRange" class="settings-label">🔊 음량</label>
+      <input id="volumeRange" type="range" min="0" max="100" value="80" class="settings-range" title="음량 조절" disabled>
+      <span class="settings-note">준비 중</span>
+    </div>
+    <div class="settings-field">
+      <label class="settings-label">🌐 언어</label>
+      <select id="langSelect" disabled class="settings-select" aria-label="언어 선택" title="언어 선택">
+        <option>한국어</option>
+        <option>English</option>
+      </select>
+      <span class="settings-note">준비 중</span>
+    </div>
+    <hr class="divider-light">
+    <button onclick="closeSettings()" class="menu-btn">🏠 메인 화면</button>
+  </div>
+</div>
+
+<!-- ── 게임 화면 ── -->
+<div id="gameScreen">
+  <div id="tutorialBanner"></div>
+  <h1>🎨 낙서 전쟁</h1>
+  <div class="info">
+    <div class="box">플레이어1 덱<br><span id="deck1">20</span></div>
+    <div class="box">플레이어1 종이<br><span id="paper1">10</span></div>
+    <div class="box">현재 턴<br><span id="turnText">플레이어1</span></div>
+    <div class="box">플레이어2 종이<br><span id="paper2">10</span></div>
+    <div class="box">플레이어2 덱<br><span id="deck2">20</span></div>
+  </div>
+  <button onclick="goToMenu()">🏠 메인 화면</button>
+  <button onclick="toggleLog()">📜 로그</button>
+  <button onclick="showUnlockStatus()">🔓 해금현황</button>
+  <div class="gameArea">
+    <div id="board" class="board"></div>
+  </div>
+  <div id="timerDisplay"></div>
+  <div id="log" class="log"></div>
+  <div id="hand" class="log">손패</div>
+  <div>
+    <div id="summonButtons"></div>
+    <button id="mergeModeBtn" onclick="toggleMergeMode()">⚗️ 합체 모드</button>
+    <button onclick="endTurn()">턴 종료</button>
+  </div>
+</div>
+
+<!-- ── PvP 로비 ── -->
+<div id="pvpLobby">
+  <div class="menu-card menu-card--wide">
+    <h1>⚔️ PvP 대전</h1>
+    <hr class="divider">
+    <div id="pvpCreateSection">
+      <button onclick="pvpCreate()">🏠 방 만들기</button>
+      <div id="pvpRoomCode"></div>
+      <div id="pvpWaiting">⏳ 상대방 입장 대기 중...</div>
+    </div>
+    <hr class="divider-light">
+    <div id="pvpJoinSection">
+      <input id="pvpCodeInput" type="text" maxlength="6" placeholder="방 코드 입력" class="pvp-code-input">
+      <button onclick="pvpJoin()">🚪 입장</button>
+    </div>
+    <br>
+    <button onclick="closePvpLobby()">← 로비</button>
+  </div>
+</div>
+
+<div id="monsterBook"></div>
+<div id="deckBuilderScreen"></div>
+
+<script>
+// ── 로비 / 설정 네비게이션 ──────────────────────────
+function showLobby() {
+    document.getElementById("mainMenu").style.display     = "none";
+    document.getElementById("lobbyScreen").style.display  = "block";
+}
+function closeLobby() {
+    document.getElementById("lobbyScreen").style.display  = "none";
+    document.getElementById("mainMenu").style.display     = "block";
+}
+function showSettings() {
+    document.getElementById("mainMenu").style.display      = "none";
+    document.getElementById("settingsScreen").style.display = "block";
+}
+function closeSettings() {
+    document.getElementById("settingsScreen").style.display = "none";
+    document.getElementById("mainMenu").style.display       = "block";
+}
+</script>
+
+<script src="monsterEffects.js"></script>
+<script src="monsters.js"></script>
+<script src="spellEffects.js"></script>
+<script src="spells.js"></script>
+<script src="merge.js"></script>
+<script src="deck.js"></script>
+<script src="unlock.js"></script>
+<script src="creature.js"></script>
+<script src="combat.js"></script>
+<script src="renderer.js"></script>
+<script src="timer.js"></script>
+<script src="tutorial.js"></script>
+<script src="game.js"></script>
+
+<script type="module">
+  import PvP from "./pvp.js";
+  window.PvP = PvP;
+
+  window.showPvpLobby = function() {
+    document.getElementById("lobbyScreen").style.display = "none";
+    document.getElementById("pvpLobby").style.display    = "block";
+  };
+
+  window.closePvpLobby = function() {
+    document.getElementById("pvpLobby").style.display   = "none";
+    document.getElementById("lobbyScreen").style.display = "block";
+  };
+
+  window.pvpCreate = async function() {
+    const code = await PvP.createRoom();
+    document.getElementById("pvpRoomCode").textContent   = `방 코드: ${code}`;
+    document.getElementById("pvpRoomCode").style.display  = "block";
+    document.getElementById("pvpWaiting").style.display   = "block";
+  };
+
+  window.pvpJoin = async function() {
+    const code = document.getElementById("pvpCodeInput").value;
+    if (!code || code.length < 6) {
+      alert("6자리 방 코드를 입력해주세요.");
+      return;
+    }
+    const ok = await PvP.joinRoom(code);
+    // init()과 화면 전환 제거 — _showGameScreen()과 _applyState()가 처리
+  };
+</script>
+
+</body>
+</html>
